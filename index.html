@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소재 발굴기 · 채널 모음</title>
+<meta name="claude:search" content="주제별 폴더로 나눈 유튜브 채널 모음 페이지입니다. 위쪽의 폴더 탭을 누르면 그 주제의 채널 이름이 둥근 버튼으로 나오고, 채널 이름을 누르면 유튜브 채널이 새 탭에서 열립니다. 흰 배경에 남색 선택 탭이 있는 간단한 목록 화면입니다. 채널 목록, 채널 디렉터리, 북마크 모음이라고도 부를 수 있습니다.">
+
+<style>
+  *{box-sizing:border-box}
+  body{font-family:'Malgun Gothic',sans-serif;margin:0;background:#f6f7f9;color:#1c1e21;font-size:15px}
+  header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 24px;background:#fff;border-bottom:1px solid #dde0e4}
+  header h1{font-size:19px;margin:0 20px 0 0}
+  header span{color:#555;font-size:13px}
+  main{padding:16px 24px;max-width:1500px;margin:0 auto}
+  button{font:inherit;padding:8px 10px;border:1px solid #b9bec5;border-radius:6px;background:#fff;color:inherit;cursor:pointer}
+  [aria-pressed=true]{background:#3949ab;border-color:#3949ab;color:#fff}
+  .panel{background:#fff;border:1px solid #dde0e4;border-radius:10px;padding:14px}
+  #folderTabs,#channelList{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  #channelList{margin:0}
+  #channelList a{border:1px solid #dde0e4;border-radius:16px;padding:4px 12px;color:#0a58ca;text-decoration:none}
+  #channelList a:hover{background:#f0f4ff}
+</style></head><body>
+<header><h1>소재 발굴기</h1><span>채널 모음 · 108개 채널 · 2026-12-15 기준 · 채널 이름을 누르면 유튜브로 이동해요</span></header>
+<main><div class="panel"><div id="folderTabs"></div><div id="channelList"></div></div></main>
+<script>
+const folders = [{"name": "역사", "channels": [{"id": "UC7IJSPmUjPR_7de3_9iwwDw", "name": "미지의 지도"}, {"id": "UCrpuTCtxp5gxurcYHqp-k8Q", "name": "시간도시"}, {"id": "UCwAXg63BNvhypHrTKp4Z5-Q", "name": "해골수첩"}, {"id": "UCDzZazFVHSx0UJVzpl1m1_Q", "name": "캐볼역사"}, {"id": "UCxU2td9wDG4zdYJBF-dXaxQ", "name": "빈티집"}, {"id": "UCIHSS0ey5_sBYbMn6Z1FYOg", "name": "옛사람기록"}, {"id": "UCQ5OZv5Qg106WO4dKB9CeDA", "name": "반투"}, {"id": "UC_DJr5yhF0kqFb8hvdgvexg", "name": "다시만난역사"}, {"id": "UComrCBxmDBRhxc6jqoEovVQ", "name": "반쯤벗은세계사"}, {"id": "UCN-i1tkQlTnSRK_IQYGjkgQ", "name": "궁금세계사"}, {"id": "UCOAt2UbchleTjMbWyFG79Kw", "name": "천하역사록"}, {"id": "UChe7xn0ithfs7T2tLPq_p3A", "name": "역사 속 미인들"}]}, {"name": "지리·나라", "channels": [{"id": "UCYuFg7FV_D4n69Irg409jyg", "name": "한국백서"}, {"id": "UCO9nIot4GurGi7BXTOi8mOQ", "name": "숲부터"}, {"id": "UCaoWrxK3k07j68BszFHJakQ", "name": "마르코의세계노트"}, {"id": "UCDUcPeGQQi0vbqhugN48Z3Q", "name": "퀴즈천재"}, {"id": "UCL8ep63im6bPYe95xu-GTLg", "name": "지도로 보는 세상 - 맵피소드"}]}, {"name": "가정형·시나리오", "channels": [{"id": "UCyTo7m7I53tAX9qJ1TvbPzA", "name": "전생체험단"}, {"id": "UCXjFDQsodWz1wCJ9_GdHdIw", "name": "네모난지식"}, {"id": "UCdhXg26MeXbPRepPx1QDgcQ", "name": "만약맨"}, {"id": "UCnq9rkTA1nYh0NdpdRsDsKQ", "name": "근데만약에"}, {"id": "UCjmvc2LaHMbGkUkUERZoSrA", "name": "theubcaiguy"}]}, {"name": "과학·지식·기술", "channels": [{"id": "UCbybUGfrU2bzDNiRnvEB4mg", "name": "왜왜상회"}, {"id": "UCPoVNJZn5dmkjJdTfTPNBaQ", "name": "숨겨진 공학사전"}, {"id": "UCQJFKQm9baHAPihCSAUdOQg", "name": "티어백과"}, {"id": "UCVm8FIp3xFdGCTV7RRj6Qdw", "name": "AI 특이점"}, {"id": "UCH3f5C07ooJgoIixeVJ8JDQ", "name": "과학별미"}, {"id": "UC0PwxMSAHK0zvFhXSoKPXgg", "name": "지식뫼비우스"}, {"id": "UCnYOOApU4abOb9Tuy7FckvQ", "name": "신비한 지식도서관"}, {"id": "UCKdeXZKzS_KcyODu-2unLEA", "name": "세계관 설명회"}, {"id": "UCLp74JDqjSoKu8Puc44sABw", "name": "미주일기"}, {"id": "UCTUKPaRYRI024eGqV5NHCYA", "name": "과학지짐이"}, {"id": "UCAC9O520lF7Aq6ulz6Z67fQ", "name": "몰랐던 지구"}, {"id": "UCAVeYSoGW0yzqq4MIjGOrDw", "name": "코스믹노트"}, {"id": "UCy9SHpHGDW261-qbbwzcy4Q", "name": "몽구로운 지식"}]}, {"name": "동물·자연", "channels": [{"id": "UCYKkOWp9S1zXo4Cl_MuTX5w", "name": "고양이의 비밀"}, {"id": "UC2tdY2qZG_LjA8rpfVq-eIw", "name": "인류탐사"}, {"id": "UCMqCEK4RBEE7PZpw2pJWR1A", "name": "서준노트"}, {"id": "UCYIAaY78_UyeHFacyPgu7RA", "name": "지구인의 교양"}, {"id": "UCxumxDrpiOK3uZyTxpsv6Cg", "name": "딥블루노트"}, {"id": "UCA9s53U4MN1P3mvDpgvIfXw", "name": "멸종동물원"}, {"id": "UCMu-vflFGKm2muuZtATwluQ", "name": "과한리뷰"}, {"id": "UCF8C1S-tVQjLPU1E2l8DdPw", "name": "생태계 미스터리"}]}, {"name": "의학·건강", "channels": [{"id": "UCrjSI-EYrWrxNUOEo06tS0w", "name": "몸리학"}, {"id": "UCxavKKgb8LcXqnHOJeerIsw", "name": "고대생존"}, {"id": "UCrQIQKKm_8mAr3l63MCxiuQ", "name": "모둠지식"}, {"id": "UCtcUWsTWe_NA7GeCp4WlqJQ", "name": "똑언니의 뇌과학"}]}, {"name": "자동차·기계", "channels": [{"id": "UCGgfSrxVQ61bJWo9KNUAIeg", "name": "자동차사나이3D"}, {"id": "UCNNiKPi9toLYz7FB-0L6ybQ", "name": "에비온호기심서재"}, {"id": "UCjY-eEePF4pY0vtMRYIXOug", "name": "모터 아카이브"}, {"id": "UCO7RNR_BDfy1tK7dgwgjupw", "name": "김반장정비노트"}]}, {"name": "군사·무기", "channels": [{"id": "UC6LhvfKN9XCy0UMrfFDnrPw", "name": "펭귄의 시선"}, {"id": "UCp8vAgBBGl-V4XblBkh1L_w", "name": "Warfare Insight"}, {"id": "UCBv7iD1Mc8yImacInV6XWtA", "name": "제리캔"}]}, {"name": "음식", "channels": [{"id": "UCN1qNIpBdlTXnqWpifT2caw", "name": "맛있는 역사"}, {"id": "UCLSC30Ee2_pomlyq1-HRi8A", "name": "조선별채"}]}, {"name": "종교·신화", "channels": [{"id": "UCyBwmHIfJQP7SYhPa59jVAg", "name": "신과 사랑에 빠지지 말 것"}, {"id": "UCqY6XwWuixxVCX6FlM5bwVQ", "name": "어?아!ㅣ알고나면 다르게 보이는 이야기"}, {"id": "UCufZgh7pt-QNnyOqj0Pg6sg", "name": "신화에 빠지다"}]}, {"name": "사건·미스터리·이야기", "channels": [{"id": "UCdLuH2ViFGmdAbdcNy7EsQQ", "name": "unlock_kr"}, {"id": "UCzpWb11zJrqpIfVjvaF6j0A", "name": "알고가까"}, {"id": "UCxFdGRCk6ueRuRQmRephtUQ", "name": "기록의 틈"}, {"id": "UC8gg22TF5V9V4zi21twZUlg", "name": "한결 출근합니다"}, {"id": "UCXItnweUhgS6AK8qmKFlfXQ", "name": "미제의 끝"}, {"id": "UCeV-C7tyyZWuyJlN8byyPYQ", "name": "AI 미제해결반"}, {"id": "UCl6NMW-D5It-ZXyp_YHr5IA", "name": "엉캐니"}, {"id": "UCJ11-wsMtIhhbyMDzI8G7TA", "name": "붉은 눈"}, {"id": "UC14qB905FmxCQSJWQrF-86Q", "name": "시크릿스캔들"}]}, {"name": "경제·직업", "channels": [{"id": "UCX4QvzBj-TcwUu318iD5Xnw", "name": "만약에"}, {"id": "UCniTYl98JlclnIx_Bpsn9qg", "name": "일해볼까"}, {"id": "UCZ7-DxETsDgN9RK8pqW4lnQ", "name": "할만한가?"}, {"id": "UCUHixLqn7LXHRstt05P1tBg", "name": "백수탈"}, {"id": "UC3ap0ed6qzhar8rSjMf6qQg", "name": "와따씨"}, {"id": "UCOSI3dqk1IKdDUm8IwnI5ig", "name": "유튜브랜딩"}, {"id": "UC0X7dKhtqpoMpByRCHtJ4lA", "name": "밥벌이 경제학"}, {"id": "UCl1pVU8iL6jqNeiDoW9Ii8Q", "name": "오늘의 경제마실"}, {"id": "UCErWbbR5conEAOj_i2wUNWQ", "name": "새싹경제학"}]}, {"name": "심리·인문", "channels": [{"id": "UCG86MEVZbr8Gm5-9UK6txHg", "name": "가을빛 심리학"}, {"id": "UCIDBwNrWu5FvTr3TdPA7TPg", "name": "보통의 심리"}, {"id": "UCKoL50m9_xwR-7IH326J5ng", "name": "명작속 주인공심리"}, {"id": "UCEwyfMjsRjbBND5isTAjpNA", "name": "사람들심리"}]}, {"name": "리스트·단계형", "channels": [{"id": "UCUzfIFRhCTkkdjZ4RYjX6uA", "name": "강재호"}, {"id": "UCnFtw--LtGYv2UXaYe0eS-w", "name": "세모계"}, {"id": "UCBDDQsVZ83AlFRCu7DUXeiw", "name": "책린지"}]}, {"name": "시사·AI 이슈", "channels": [{"id": "UCXiHconNGDpb2U9UERJ8r2w", "name": "퍼플아이즈"}, {"id": "UCeck5NvtuKlDHlUb_4R0-IQ", "name": "역시한국"}, {"id": "UChBlVuxYQxtH1NUrLTbu4tw", "name": "외신톡"}]}, {"name": "생활", "channels": [{"id": "UCjKYeO1q-x9gQ2NIti-8ukA", "name": "K-부엉이"}]}, {"name": "경제", "channels": [{"id": "UC-1RcfOBILQRgMzazGICiTw", "name": "더시프트"}, {"id": "UCzjmNt4AViR0rQpP6n99ZxA", "name": "경제의 시작"}, {"id": "UCveKWkEQjaOpOg9vHPVGoQA", "name": "손쉬운 경제 이야기"}, {"id": "UCBvv1lIQsXY4IsWdp5jWYTw", "name": "몰락연구소"}, {"id": "UChulENrb_rcznPXHVqzkbjw", "name": "주식백과사전"}, {"id": "UCWQf4EtNPWJSEiXEGv9y7nw", "name": "대신TV"}, {"id": "UCeNNEJ2P1oWiTY9x4h3Dy-A", "name": "쉬운경제톡톡"}, {"id": "UCyQuUE9mORRU8mqNFBXfqJA", "name": "경제학 비급서"}, {"id": "UC0Q2P_QAujIPKHSbnCFg9nA", "name": "툰즈 경제"}, {"id": "UCqnfCwRavbZxlHhlOaeNjxQ", "name": "인포모트 주식경제이야기"}, {"id": "UCUrJIqnnyoVryPox6Opnzvg", "name": "경제한줌"}, {"id": "UC93dT7XLNW4Op5SqZCqtwTQ", "name": "당신이 궁금한 이야기"}, {"id": "UCwbeqqZEA2fWAgjFTKd1OtQ", "name": "돈맥상통"}, {"id": "UCGM8Ga-2SpwwTeOQfedNc0w", "name": "돈의 속사정"}, {"id": "UChx4qrrAj98Pb0KZgUXPaJA", "name": "케이스스토리"}, {"id": "UC3lwzeugGVonQmPTyZJBhqA", "name": "나도몰라"}, {"id": "UCPG6xOcqyEYwl9zronq277Q", "name": "한국이취향"}, {"id": "UCwcFVpf4XBAveVskizwp_rw", "name": "투자 마티니"}, {"id": "UCWMmOwUUEke6rG1uSZ7EEhg", "name": "브랜디메이션"}, {"id": "UCGDvo_K7Q73qAQ4cK3YRnew", "name": "쿠이보노"}]}];
+function show(index) {
+  const tabs = document.getElementById('folderTabs'), list = document.getElementById('channelList');
+  tabs.replaceChildren(); list.replaceChildren();
+  folders.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = `📁 ${f.name} · ${f.channels.length}`;
+    b.setAttribute('aria-pressed', i === index);
+    b.onclick = () => show(i);
+    tabs.append(b);
+  });
+  for (const c of folders[index].channels) {
+    const a = document.createElement('a');
+    a.href = 'https://www.youtube.com/channel/' + encodeURIComponent(c.id);
+    a.target = '_blank'; a.rel = 'noopener'; a.textContent = c.name;
+    list.append(a);
+  }
+}
+show(0);
+</script></body></html>
